@@ -291,79 +291,97 @@
             box-shadow: 0 4px 10px rgba(255, 107, 53, 0.2);
         }
         
-        /* Restaurant Menu */
-        .menu-section {
-            background-color: white;
-            border-radius: 20px;
-            padding: 3rem;
-            margin-bottom: 3rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-left: 5px solid var(--secondary-yellow);
-        }
-        
-        .menu-category-title {
-            color: var(--dark-black);
-            margin-bottom: 2rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--primary-orange);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 1rem 0;
-            border-bottom: 1px dashed #eee;
-            transition: all 0.3s;
-        }
-        
-        .menu-item:hover {
-            background-color: rgba(255, 209, 102, 0.05);
-            padding-left: 10px;
-            padding-right: 10px;
-            border-radius: 8px;
-        }
-        
-        .menu-item:last-child {
-            border-bottom: none;
-        }
-        
-        .menu-image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 2rem;
-        }
-        
-        .menu-image-placeholder {
-            height: 180px;
-            background: linear-gradient(45deg, var(--accent-blue), #6BC4FF);
-            border-radius: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(61, 157, 217, 0.2);
-            overflow: hidden;
-        }
-        
-        .menu-image-placeholder:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(61, 157, 217, 0.3);
-        }
-        
-        .menu-image-placeholder small {
-            font-size: 0.9rem;
-            margin-top: 10px;
-            background-color: rgba(18, 18, 18, 0.7);
-            padding: 5px 10px;
-            border-radius: 5px;
-        }
+        /* Self-Catering Facility Cards */
+.facility-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    border-top: 4px solid var(--primary-orange);
+}
+
+.facility-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.15);
+}
+
+.facility-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(45deg, rgba(255, 107, 53, 0.1), rgba(61, 157, 217, 0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+}
+
+.facility-card:nth-child(2) .facility-icon {
+    background: linear-gradient(45deg, rgba(61, 157, 217, 0.1), rgba(255, 209, 102, 0.1));
+}
+
+.facility-card:nth-child(3) .facility-icon {
+    background: linear-gradient(45deg, rgba(255, 209, 102, 0.1), rgba(255, 107, 53, 0.1));
+}
+
+.facility-card:nth-child(4) .facility-icon {
+    background: linear-gradient(45deg, rgba(255, 107, 53, 0.1), rgba(61, 157, 217, 0.1));
+}
+
+/* Badge Styles for Limited Items */
+.badge.bg-warning {
+    background-color: var(--secondary-yellow) !important;
+    color: var(--dark-black) !important;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Info Box Warning */
+.info-box-warning {
+    animation: subtle-pulse 3s infinite;
+}
+
+@keyframes subtle-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+}
+
+/* Alert Styles for Self-Catering */
+.alert-info {
+    border-left: 4px solid var(--accent-blue);
+}
+
+/* Menu Item Limited Styles */
+.menu-item .text-muted {
+    font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .facility-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .facility-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .info-box-warning .row {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .info-box-warning i {
+        margin-bottom: 1rem;
+    }
+}
         
         /* Clickable Activity Image Styles */
 .activity-image-container {
@@ -2105,6 +2123,90 @@
     }
 }
 
+/* Hero Button Container */
+.mt-4 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Space between buttons */
+}
+
+/* Hero Buttons - Desktop */
+.btn-resort,
+.btn-outline-resort {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+/* Responsive Button Spacing */
+@media (max-width: 992px) {
+    .btn-resort,
+    .btn-outline-resort {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .mt-4 {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mt-4 {
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: center; /* Center align buttons */
+        gap: 15px;
+        width: 100%;
+        max-width: 300px; /* Limit width on mobile */
+        margin: 0 auto; /* Center the button group */
+    }
+    
+    .btn-resort,
+    .btn-outline-resort {
+        width: 100%; /* Full width buttons on mobile */
+        text-align: center;
+        padding: 1rem 1.5rem;
+        margin: 0; /* Remove any default margins */
+        justify-content: center;
+    }
+    
+    .btn-resort.me-3,
+    .btn-outline-resort {
+        margin-right: 0 !important; /* Remove right margin when stacked */
+    }
+}
+
+@media (max-width: 576px) {
+    .mt-4 {
+        max-width: 100%; /* Use full width on very small screens */
+        gap: 12px;
+    }
+    
+    .btn-resort,
+    .btn-outline-resort {
+        padding: 0.9rem 1.2rem;
+        font-size: 0.95rem;
+    }
+    
+    .btn-resort i,
+    .btn-outline-resort i {
+        font-size: 0.9rem; /* Slightly smaller icons */
+    }
+}
+
+/* For extra small devices (phones in portrait) */
+@media (max-width: 400px) {
+    .btn-resort,
+    .btn-outline-resort {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .btn-resort i,
+    .btn-outline-resort i {
+        margin-right: 5px; /* Reduce icon spacing */
+    }
+}
 
     </style>
 </head>
@@ -2158,7 +2260,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <h1 class="hero-title">Welcome to <span>Mphimbo</span> <span class="hero-highlight">Resort</span></h1>
-                    <p class="hero-subtitle">Experience the ultimate adventure getaway with luxury camping, thrilling activities, and gourmet dining in the heart of Mpumalanga. Our unique wood and rock art camping creates unforgettable memories.</p>
+                    <p class="hero-subtitle">Enjoy a luxury camping adventure in Mpumalanga, featuring thrilling activities, gourmet dining, and unique wood-and-rock art campsites for unforgettable memories.</p>
                     <div class="mt-4">
                         <a href="#accommodation" class="btn btn-resort me-3">
                             <i class="fas fa-campground me-2"></i>Explore Accommodation
@@ -2333,23 +2435,35 @@
 </section>
 
     <!-- Restaurant Section -->
-   <!-- Restaurant Section -->
+  <!-- Restaurant & Bar Section -->
 <section id="restaurant" class="section-padding bg-light">
     <div class="container">
         <h2 class="section-title">Restaurant & Bar</h2>
-        <p class="section-subtitle">Savor delicious meals and refreshing drinks at our on-site restaurant with beautiful views</p>
+        <p class="section-subtitle">Enjoy our limited selection of delicious meals and refreshing drinks, or bring your own for self-catering</p>
+        
+        <!-- Important Notice -->
+        <div class="alert alert-warning mb-5" style="border-left: 5px solid var(--primary-orange);">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-info-circle me-3 color-orange" style="font-size: 1.5rem;"></i>
+                <div>
+                    <h5 class="color-orange mb-2">Important Notice: Limited Menu & Self-Catering Options</h5>
+                    <p class="mb-0">We offer a limited selection of burgers, chips, and beverages. For more variety, we welcome guests to bring their own food and drinks for self-catering. We provide braai facilities and picnic areas at no extra cost!</p>
+                </div>
+            </div>
+        </div>
         
         <div class="row">
             <!-- Food Menu Column -->
             <div class="col-lg-6 mb-5 mb-lg-0">
                 <div class="menu-section">
-                    <h3 class="menu-category-title"><i class="fas fa-utensils me-2"></i> Food Menu</h3>
+                    <h3 class="menu-category-title"><i class="fas fa-utensils me-2"></i> Our Food Selection</h3>
+                    <p class="text-muted mb-4">Limited but delicious options available</p>
                     
                     <!-- Menu Image -->
                     <div class="menu-image-container mb-4" data-bs-toggle="modal" data-bs-target="#menuModal"
                          data-image="Images/food1.jpeg"
-                         data-title="Food Menu"
-                         data-desc="Our delicious selection of burgers and chips">
+                         data-title="Our Food Menu"
+                         data-desc="Limited selection of burgers and chips">
                         <img src="Images/food1.jpeg" alt="Food Menu" class="menu-main-image">
                         <div class="menu-image-overlay">
                             <i class="fas fa-expand-alt"></i>
@@ -2359,12 +2473,13 @@
                     
                     <!-- Menu Items -->
                     <div class="menu-items-list">
-                        <h5 class="color-orange mb-3"><i class="fas fa-hamburger me-2"></i> Burgers</h5>
+                        <h5 class="color-orange mb-3"><i class="fas fa-hamburger me-2"></i> Burgers (Limited Availability)</h5>
                         <div class="menu-item">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
                                     <strong class="color-orange">Beef Burger</strong>
                                     <p class="small text-muted mb-1">Juicy beef patty with fresh veggies and special sauce</p>
+                                    <span class="badge bg-warning text-dark">Limited Stock</span>
                                 </div>
                                 <span class="fw-bold color-blue">R80</span>
                             </div>
@@ -2374,17 +2489,17 @@
                                 <div>
                                     <strong class="color-orange">Chicken Burger</strong>
                                     <p class="small text-muted mb-1">Grilled chicken breast with lettuce and mayo</p>
+                                    <span class="badge bg-warning text-dark">Limited Stock</span>
                                 </div>
                                 <span class="fw-bold color-blue">R80</span>
                             </div>
                         </div>
                         
-                        
-                        <h5 class="color-orange mt-4 mb-3"><i class="fas fa-french-fries me-2"></i> Chips</h5>
+                        <h5 class="color-orange mt-4 mb-3"><i class="fas fa-french-fries me-2"></i> Chips & Sides</h5>
                         <div class="menu-item">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <strong class="color-orange">Mmall Chips</strong>
+                                    <strong class="color-orange">Small Chips</strong>
                                     <p class="small text-muted mb-1">Crispy golden fries</p>
                                 </div>
                                 <span class="fw-bold color-blue">R20</span>
@@ -2394,7 +2509,7 @@
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
                                     <strong class="color-orange">Medium Chips</strong>
-                                    <p class="small text-muted mb-1">Loaded with melted cheese sauce</p>
+                                    <p class="small text-muted mb-1">Perfect portion for one person</p>
                                 </div>
                                 <span class="fw-bold color-blue">R30</span>
                             </div>
@@ -2403,16 +2518,16 @@
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
                                     <strong class="color-orange">Large Chips</strong>
-                                    <p class="small text-muted mb-1">Spicy peri-peri seasoned fries</p>
+                                    <p class="small text-muted mb-1">Great for sharing</p>
                                 </div>
                                 <span class="fw-bold color-blue">R40</span>
                             </div>
                         </div>
-                         <div class="menu-item">
+                        <div class="menu-item">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <strong class="color-orange">Rassian</strong>
-                                    <p class="small text-muted mb-1">Fried delicious rassian</p>
+                                    <strong class="color-orange">Russian Sausage</strong>
+                                    <p class="small text-muted mb-1">Fried delicious russian sausage</p>
                                 </div>
                                 <span class="fw-bold color-blue">R15</span>
                             </div>
@@ -2424,13 +2539,14 @@
             <!-- Drinks Menu Column -->
             <div class="col-lg-6">
                 <div class="menu-section">
-                    <h3 class="menu-category-title"><i class="fas fa-glass-cheers me-2"></i> Drinks Menu</h3>
+                    <h3 class="menu-category-title"><i class="fas fa-glass-cheers me-2"></i> Our Drinks Selection</h3>
+                    <p class="text-muted mb-4">Refreshments available at the bar</p>
                     
                     <!-- Menu Image -->
                     <div class="menu-image-container mb-4" data-bs-toggle="modal" data-bs-target="#menuModal"
                          data-image="Images/menu.jpeg"
-                         data-title="Drinks Menu"
-                         data-desc="Our refreshing selection of beverages">
+                         data-title="Our Drinks Menu"
+                         data-desc="Selection of beverages available">
                         <img src="Images/menu.jpeg" alt="Drinks Menu" class="menu-main-image">
                         <div class="menu-image-overlay">
                             <i class="fas fa-expand-alt"></i>
@@ -2440,15 +2556,13 @@
                     
                     <!-- Menu Items -->
                     <div class="menu-items-list">
-                                           
-                       
-                        
-                        <h5 class="color-yellow mt-4 mb-3"><i class="fas fa-beer me-2"></i> Beers & Wines</h5>
+                        <h5 class="color-yellow mb-3"><i class="fas fa-beer me-2"></i> Beers & Wines</h5>
                         <div class="menu-item">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
                                     <strong class="color-yellow">Local Beers</strong>
                                     <p class="small text-muted mb-1">Popular South African brands</p>
+                                    <span class="badge bg-warning text-dark">Available</span>
                                 </div>
                                 <span class="fw-bold color-blue">R30 - R45</span>
                             </div>
@@ -2458,6 +2572,7 @@
                                 <div>
                                     <strong class="color-yellow">Imported Beers</strong>
                                     <p class="small text-muted mb-1">Selection of international beers</p>
+                                    <span class="badge bg-warning text-dark">Limited Stock</span>
                                 </div>
                                 <span class="fw-bold color-blue">R50 - R65</span>
                             </div>
@@ -2467,6 +2582,7 @@
                                 <div>
                                     <strong class="color-yellow">Wines</strong>
                                     <p class="small text-muted mb-1">Red, White, and Rosé by the glass</p>
+                                    <span class="badge bg-warning text-dark">Limited Selection</span>
                                 </div>
                                 <span class="fw-bold color-blue">R45 - R120</span>
                             </div>
@@ -2491,6 +2607,66 @@
                                 <span class="fw-bold color-blue">R25 - R35</span>
                             </div>
                         </div>
+                        
+                        <!-- Self-Catering Note -->
+                        <div class="alert alert-info mt-4" style="background-color: rgba(61, 157, 217, 0.1);">
+                            <div class="d-flex">
+                                <i class="fas fa-utensils me-3 color-blue" style="font-size: 1.2rem;"></i>
+                                <div>
+                                    <h6 class="color-blue mb-2">Self-Catering Welcome!</h6>
+                                    <p class="small mb-0">Bring your own food and drinks. We provide braai facilities, picnic tables, and refrigeration available upon request.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Self-Catering Facilities -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="menu-section">
+                    <h3 class="menu-category-title"><i class="fas fa-campfire me-2"></i> Self-Catering Facilities</h3>
+                    <p class="text-muted mb-4">We provide facilities for you to bring and prepare your own meals</p>
+                    
+                    <div class="row">
+                        <div class="col-md-3 mb-4">
+                            <div class="facility-card text-center">
+                                <div class="facility-icon">
+                                    <i class="fas fa-fire color-orange"></i>
+                                </div>
+                                <h5 class="mt-3 color-orange">Braai Facilities</h5>
+                                <p class="small text-muted">Coal braai stands available at no extra cost</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="facility-card text-center">
+                                <div class="facility-icon">
+                                    <i class="fas fa-table color-blue"></i>
+                                </div>
+                                <h5 class="mt-3 color-blue">Picnic Tables</h5>
+                                <p class="small text-muted">Designated picnic areas with tables</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="facility-card text-center">
+                                <div class="facility-icon">
+                                    <i class="fas fa-snowflake color-yellow"></i>
+                                </div>
+                                <h5 class="mt-3 color-yellow">Refrigeration</h5>
+                                <p class="small text-muted">Cooler storage available upon request</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="facility-card text-center">
+                                <div class="facility-icon">
+                                    <i class="fas fa-tools color-orange"></i>
+                                </div>
+                                <h5 class="mt-3 color-orange">Utensils</h5>
+                                <p class="small text-muted">Basic cooking utensils available for rent</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2501,14 +2677,14 @@
             <div class="col-12">
                 <div class="menu-section">
                     <h3 class="menu-category-title"><i class="fas fa-images me-2"></i> Food & Drink Gallery</h3>
-                    <p class="text-muted mb-4">See what our restaurant has to offer</p>
+                    <p class="text-muted mb-4">See what we have available</p>
                     
                     <div class="food-gallery-grid">
                         <!-- Burger Image -->
                         <div class="food-gallery-item" data-bs-toggle="modal" data-bs-target="#foodModal"
                              data-image="Images/chips.jfif"
-                             data-title="Our Signature Burgers"
-                             data-desc="Delicious homemade burgers with fresh ingredients">
+                             data-title="Our Burgers"
+                             data-desc="Delicious homemade burgers with fresh ingredients (Limited availability)">
                             <img src="Images/chips.jfif" alt="Burger" class="food-gallery-image">
                             <div class="food-gallery-overlay">
                                 <h6>Burgers</h6>
@@ -2520,7 +2696,7 @@
                         <div class="food-gallery-item" data-bs-toggle="modal" data-bs-target="#foodModal"
                              data-image="Images/food.jpg"
                              data-title="Crispy Chips"
-                             data-desc="Freshly made chips with various toppings">
+                             data-desc="Freshly made chips in three sizes">
                             <img src="Images/food.jpg" alt="Chips" class="food-gallery-image">
                             <div class="food-gallery-overlay">
                                 <h6>Chips</h6>
@@ -2528,26 +2704,26 @@
                             </div>
                         </div>
                         
-                        <!-- Cocktail Image -->
+                        <!-- Drink Image -->
                         <div class="food-gallery-item" data-bs-toggle="modal" data-bs-target="#foodModal"
                              data-image="Images/coc.jpeg"
-                             data-title="Refreshing Cocktails"
-                             data-desc="Beautifully crafted cocktails and mocktails">
+                             data-title="Refreshing Drinks"
+                             data-desc="Selection of cocktails, wines, and soft drinks">
                             <img src="Images/coc.jpeg" alt="Cocktail" class="food-gallery-image">
                             <div class="food-gallery-overlay">
-                                <h6>Cocktails</h6>
+                                <h6>cocktails</h6>
                                 <small>Click to view</small>
                             </div>
                         </div>
                         
                         <!-- Beer Image -->
                         <div class="food-gallery-item" data-bs-toggle="modal" data-bs-target="#foodModal"
-                             data-image="Images/beer1.jpg"
+                             data-image="Images/drinks1.jpeg"
                              data-title="Beer Selection"
-                             data-desc="Local and imported beers">
-                            <img src="Images/beer1.jpg" alt="Beer" class="food-gallery-image">
+                             data-desc="Local and imported beers available">
+                            <img src="Images/drinks1.jpeg" alt="Beer" class="food-gallery-image">
                             <div class="food-gallery-overlay">
-                                <h6>Beers</h6>
+                                <h6>Bar</h6>
                                 <small>Click to view</small>
                             </div>
                         </div>
@@ -2596,7 +2772,25 @@
             </div>
         </div>
         
-       
+        <!-- Self-Catering Information Box -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="info-box-warning p-4 rounded" style="background: linear-gradient(45deg, rgba(255, 209, 102, 0.1), rgba(255, 107, 53, 0.1)); border: 2px dashed var(--secondary-yellow);">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-car color-orange" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="color-orange mb-2">Bring Your Own Food & Drinks</h4>
+                            <p class="mb-0">We understand our menu is limited. You're welcome to bring your own food, drinks, and supplies. We provide braai facilities, picnic areas, and basic amenities to make your self-catering experience enjoyable.</p>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-check-circle color-blue" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
